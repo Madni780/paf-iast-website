@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins, sans-serif;
+scroll-behavior:smooth;
+}
+.logo img{
+height:45px;
+}
+
+body{
+background:#f4f7fb;
+overflow-x:hidden;
+}
+
+/* ================= SCROLL BAR ================= */
+.progress{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+background:#00d4ff;
+width:0%;
+z-index:2000;
+}
+
+/* ================= NAVBAR ================= */
+header{
+position:fixed;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:.4s;
+z-index:1000;
+}
+
+header.scrolled{
+background:#0b3d91;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.logo{
+color:white;
+font-weight:800;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+font-size:14px;
+}
+
+/* ================= HERO ================= */
+.hero{
+height:100vh;
+background:url("1.png") center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:linear-gradient(-45deg,#000000cc,#0b3d91cc,#001f54cc);
+background-size:400% 400%;
+animation:gradient 10s ease infinite;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.hero-content{
+position:relative;
+color:white;
+max-width:800px;
+animation:fadeUp 1s ease;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.hero p{
+margin-bottom:25px;
+}
+
+.hero button{
+padding:14px 35px;
+border-radius:30px;
+border:none;
+background:#00d4ff;
+font-weight:700;
+cursor:pointer;
+}
+
+/* ================= SECTIONS ================= */
+section{
+padding:100px 70px;
+}
+
+.title{
+text-align:center;
+font-size:34px;
+margin-bottom:50px;
+color:#0b3d91;
+}
+
+/* ================= ABOUT ================= */
+.about{
+
+margin:auto;
+
+}
+
+/* ================= PROGRAMS ================= */
+.programs{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+}
+
+.program{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 15px 30px rgba(0,0,0,.08);
+text-align:center;
+transition:.3s;
+}
+
+.program:hover{
+transform:translateY(-10px);
+}
+
+/* ================= COUNTERS ================= */
+.counters{
+background:#0b3d91;
+color:white;
+text-align:center;
+}
+
+.counter-wrap{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.counter h2{
+font-size:40px;
+}
+
+/* ================= GALLERY ================= */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:12px;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* ================= CTA ================= */
+.cta{
+background:linear-gradient(135deg,#0b3d91,#00d4ff);
+color:white;
+padding:60px;
+text-align:center;
+border-radius:20px;
+}
+
+/* ================= CONTACT ================= */
+.contact{
+background:#0b3d91;
+color:white;
+}
+
+.contact .title{
+color:white;
+}
+
+form{
+max-width:520px;
+margin:auto;
+}
+
+input, textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button[type="submit"]{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#00d4ff;
+font-weight:700;
+}
+
+/* ================= FOOTER ================= */
+footer{
+background:#06142e;
+color:white;
+padding:40px;
+text-align:center;
+}
+
+/* ================= FLOAT BUTTON ================= */
+.float-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#00d4ff;
+color:white;
+padding:12px 18px;
+border-radius:25px;
+font-size:14px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header id="navbar">
+<div class="logo">
+<img src="lms.png" alt="logo">
+</div>
+
+<nav>
+<a href="#about">About</a>
+<a href="#programs">Programs</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>Skilling Pakistan</h1>
+<p>A purpose-built campus with state-of-the-art facilities for interactive learning through smart classrooms and advanced laboratory equipment has been established in Haripur. The Pak-Austria Fachhochschule: Institute of Applied Sciences and Technology (PAF-IAST) is at the fulcrum of the rapidly evolving global job market for highly skilled human resources, transforming Pakistan’s youth into a national dividend.</p>
+<button onclick="document.getElementById('contact').scrollIntoView()">Apply Now</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="title">About PAF IAST</h2>
+  <div class="about">
+    <p>
+      The <strong>Pak-Austria Fachhochschule: Institute of Applied Sciences & Technology (PAF IAST)</strong> is a collaborative venture with select Austrian and Chinese Universities. 
+    </p>
+    <p>
+      PAF IAST is unique in its concept, approach, and methodology. Inspired by the slogan “Skilling Pakistan”, it aims to create highly credible technical education infrastructure at both tertiary and hi-tech industry levels. This twin-aim project is a significant leap forward in Pakistan’s knowledge-based economy.
+    </p>
+    <p>
+      Our goal is to raise the standards of technical education in Pakistan to match those of advanced industrial economies, while linking education to employment. A technology park integrated into the PAF IAST scheme ensures the generation of local hi-tech industry and attracts technology investment into Pakistan.
+    </p>
+    <p>
+      The institute comprises academic departments and research centers covering:
+      <ul>
+        <li>Process Engineering, Design, and Media Technologies</li>
+        <li>Applied Computer Sciences</li>
+        <li>Medical Technologies</li>
+        <li>Energy and Environmental Engineering</li>
+        <li>Electrical and Civil Engineering</li>
+        <li>Transportation and Mineral Resource Engineering</li>
+        <li>Extraction Metallurgy</li>
+        <li>Agriculture and Forestry</li>
+      </ul>
+    </p>
+    <p>
+      PAF IAST boasts modern teaching and practical laboratories equipped at par with partner universities. Curricula and learning outcomes are continuously monitored and accredited using internationally recognized standards.
+    </p>
+  </div>
+</section>
+
+
+<!-- PROGRAMS -->
+<section id="programs">
+<h2 class="title">Programs</h2>
+<div class="programs">
+<div class="program">Software Engineering</div>
+<div class="program">Artificial Intelligence</div>
+<div class="program">Cyber Security</div>
+<div class="program">Data Science</div>
+</div>
+</section>
+
+<!-- COUNTERS -->
+<section class="counters">
+<h2 class="title">Our Impact</h2>
+<div class="counter-wrap">
+<div class="counter"><h2>5000+</h2><p>Students</p></div>
+<div class="counter"><h2>100+</h2><p>Faculty</p></div>
+<div class="counter"><h2>60+</h2><p>Labs</p></div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2 class="title">Campus Life</h2>
+<div class="gallery">
+<img src="lab.jpg">
+<img src="class.png">
+<img src="sport.jpg">
+<img src="event.jpg">
+</div>
+</section>
+
+<!-- CTA -->
+<section>
+<div class="cta">
+<h2>Admissions Open</h2>
+<p>Admissions
+At PAF IAST, we are committed to promoting equal opportunities and welcoming students from all backgrounds, irrespective of their creed, color, gender, ethnicity, and their social and financial status. Pak Austria Fachhochschule: Institute of Applied Sciences and Technology strongly encourages female students to join any program of their choice and realize their dreams.</p>
+</div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+  <h2 class="title">Contact Us</h2>
+  <form id="contact-form">
+    <input type="text" name="from_name" placeholder="Your Name" required>
+    <input type="email" name="from_email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- EMAILJS SCRIPT -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("oG0ZrYZAMVyvhhPsp"); // Your Public Key / User ID
+  })();
+
+  document.getElementById("contact-form").addEventListener("submit", function(event){
+    event.preventDefault(); // prevent page reload
+
+    emailjs.sendForm('madni1607', 'template_4fv3fnn', this) // Service ID + Template ID
+      .then(function(){
+        alert("Message sent successfully!");
+        document.getElementById("contact-form").reset(); // clear form
+      }, function(error){
+        alert("Oops! Something went wrong: " + JSON.stringify(error));
+      });
+  });
+</script>
+
+
+
+<footer>
+© 2026 Institute Website – Student Project
+</footer>
+
+<div class="float-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+Top ↑
+</div>
+
+<script>
+window.addEventListener("scroll", function(){
+document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50);
+
+let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+let scrolled = (winScroll / height) * 100;
+document.getElementById("progress").style.width = scrolled + "%";
+});
+</script>
+
+</body>
+</html>
